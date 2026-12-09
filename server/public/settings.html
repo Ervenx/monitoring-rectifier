@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pengaturan · Monitoring DC Rectifier</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/font/index.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</head>
+<body data-page="settings">
+  <header class="top"><div class="wrap topbar">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span><b>DC Rectifier</b><small>Elektrokoagulasi</small></span></a>
+    <nav>
+      <a href="/" data-page="dashboard"><svg class="ic"><use href="/img/ikon.svg#grid"/></svg>Dashboard</a>
+      <a href="/history.html" data-page="history"><svg class="ic"><use href="/img/ikon.svg#history"/></svg>Riwayat</a>
+      <a href="/settings.html" data-page="settings"><svg class="ic"><use href="/img/ikon.svg#sliders"/></svg>Pengaturan</a>
+    </nav>
+    <div class="device-pick" id="device-pick">
+      <button type="button" class="dp-btn" id="device-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="device-menu" title="Pilih alat">
+        <span class="dp-ic"><svg class="ic"><use href="/img/ikon.svg#cpu"/></svg><i class="dp-dot"></i></span><span id="device-name">–</span><svg class="ic dp-chev"><use href="/img/ikon.svg#chev-down"/></svg>
+      </button>
+      <div class="dp-menu" id="device-menu" hidden></div>
+    </div>
+  </div></header>
+
+  <main class="wrap stack">
+    <div class="page-head">
+      <div>
+        <h1>Pengaturan</h1>
+        <p>Kalibrasi pembacaan PZEM dan atur ambang notifikasi untuk alat yang dipilih.</p>
+        <p class="msg err" id="fatal"></p>
+      </div>
+    </div>
+
+    <section class="card split" id="login" hidden>
+      <div>
+        <div class="card-head"><div><h2>Login admin</h2><p>Dashboard dan riwayat bisa dilihat tanpa login. Pengaturan perlu password admin.</p></div></div>
+        <form class="row" style="margin-top:0">
+          <input type="password" id="password" placeholder="Password admin" autocomplete="current-password">
+          <button id="login-btn"><svg class="ic"><use href="/img/ikon.svg#lock"/></svg>Masuk</button>
+          <span id="login-msg" class="msg"></span>
+        </form>
+        <p class="hint">Password diatur di file <code>server/.env</code> (ADMIN_PASSWORD).</p>
+      </div>
+      <div class="illus-panel"><img src="/img/login.svg" alt="Ilustrasi gembok dan perisai"></div>
+    </section>
+
+    <div id="form" class="stack" hidden>
+      <section class="card">
+        <div class="card-head">
+          <div><h2>Kalibrasi</h2><p id="live"></p></div>
+          <button class="ghost sm" id="logout" type="button"><svg class="ic"><use href="/img/ikon.svg#logout"/></svg>Keluar</button>
+        </div>
+        <div class="form">
+          <label>Gain tegangan<input type="number" step="any" id="v_gain"></label>
+          <label>Offset tegangan (V)<input type="number" step="any" id="v_offset"></label>
+          <label>Gain arus<input type="number" step="any" id="i_gain"></label>
+          <label>Offset arus (A)<input type="number" step="any" id="i_offset"></label>
+        </div>
+        <p class="hint">Nilai tampil = nilai mentah PZEM × gain + offset. Data mentah tetap tersimpan, jadi kalibrasi bisa diubah kapan saja.</p>
+
+        <div class="split" style="margin-top:8px">
+          <div>
+            <h3 class="sub-title">Hitung gain dari multimeter</h3>
+            <p class="hint">Saat alat menyala dan arus stabil, ukur dengan multimeter, isi nilainya, lalu klik Hitung.</p>
+            <div class="row">
+              <input type="text" inputmode="decimal" id="ref_v" placeholder="Tegangan multimeter (V)">
+              <button class="ghost" id="calc_v" type="button">Hitung gain V</button>
+              <span id="calc_v_msg" class="msg"></span>
+            </div>
+            <div class="row">
+              <input type="text" inputmode="decimal" id="ref_i" placeholder="Arus multimeter / clamp (A)">
+              <button class="ghost" id="calc_i" type="button">Hitung gain I</button>
+              <span id="calc_i_msg" class="msg"></span>
+            </div>
+          </div>
+          <div class="illus-panel"><img src="/img/kalibrasi.svg" alt="Ilustrasi multimeter dengan probe"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div><h2>Ambang notifikasi</h2><p>Kalau nilai keluar dari batas, muncul banner di dashboard dan tercatat di daftar notifikasi.</p></div></div>
+        <div class="form">
+          <label>Tegangan minimum (V)<input type="number" step="any" id="v_min" placeholder="kosong = tidak dipakai"></label>
+          <label>Tegangan maksimum (V)<input type="number" step="any" id="v_max" placeholder="kosong = tidak dipakai"></label>
+          <label>Arus minimum (A)<input type="number" step="any" id="i_min" placeholder="kosong = tidak dipakai"></label>
+          <label>Arus maksimum (A)<input type="number" step="any" id="i_max" placeholder="kosong = tidak dipakai"></label>
+        </div>
+        <div class="row">
+          <button id="save"><svg class="ic"><use href="/img/ikon.svg#save"/></svg>Simpan kalibrasi dan ambang</button>
+          <span id="save-msg" class="msg"></span>
+        </div>
+      </section>
+
+      <section class="card danger-card">
+        <div class="card-head"><div><h2>Data</h2><p>Export dulu data yang masih diperlukan dari halaman Riwayat sebelum menghapus.</p></div></div>
+        <div class="row" style="margin-top:0"><button class="danger" id="clear" type="button"><svg class="ic"><use href="/img/ikon.svg#trash"/></svg><span>Hapus semua data alat ini</span></button><span id="clear-msg" class="msg"></span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

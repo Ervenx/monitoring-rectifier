@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard · Monitoring DC Rectifier</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/font/index.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/chart.umd.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="dashboard">
+  <header class="top"><div class="wrap topbar">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span><b>DC Rectifier</b><small>Elektrokoagulasi · Cloudflare</small></span></a>
+    <nav>
+      <a href="/" data-page="dashboard"><svg class="ic"><use href="/img/ikon.svg#grid"/></svg>Dashboard</a>
+      <a href="/history.html" data-page="history"><svg class="ic"><use href="/img/ikon.svg#history"/></svg>Riwayat</a>
+      <a href="/settings.html" data-page="settings"><svg class="ic"><use href="/img/ikon.svg#sliders"/></svg>Pengaturan</a>
+    </nav>
+    <div class="top-right" id="top-right" hidden>
+      <span class="user-badge" id="user-badge"></span>
+      <div class="device-pick" id="device-pick">
+        <button type="button" class="dp-btn" id="device-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="device-menu" title="Pilih alat">
+          <span class="dp-ic"><svg class="ic"><use href="/img/ikon.svg#cpu"/></svg><i class="dp-dot"></i></span><span id="device-name">–</span><svg class="ic dp-chev"><use href="/img/ikon.svg#chev-down"/></svg>
+        </button>
+        <div class="dp-menu" id="device-menu" hidden></div>
+      </div>
+      <button type="button" class="ghost sm top-logout" id="top-logout" title="Keluar akun"><svg class="ic"><use href="/img/ikon.svg#logout"/></svg><span>Keluar</span></button>
+    </div>
+  </div></header>
+
+  <main class="wrap stack" id="auth-host" hidden></main>
+
+  <main class="wrap dash" id="app-main" hidden>
+    <div class="col-main">
+      <section class="hello">
+        <div>
+          <h1 id="greet">Selamat datang</h1>
+          <p class="lead" id="hero-lead">Pemantauan DC supply secara realtime.</p>
+          <div class="status">
+            <span id="online" class="pill">Memuat</span>
+            <span id="last"></span>
+            <span id="conn"></span>
+            <span id="fatal" class="msg err"></span>
+          </div>
+        </div>
+        <ul class="checks">
+          <li>Sensor PZEM-017 · Shunt 50 A / 75 mV</li>
+          <li>ESP32 baca &amp; kirim tiap 10 dtk</li>
+          <li>Cloudflare Workers + D1 (WIB)</li>
+        </ul>
+      </section>
+
+      <section class="admin-overview" id="admin-overview" hidden></section>
+
+      <div id="banner" class="banner" role="alert">
+        <svg class="ic"><use href="/img/ikon.svg#alert"/></svg>
+        <span id="banner-text"></span>
+        <button id="banner-close" class="ghost sm" aria-label="Tutup notifikasi">Tutup</button>
+      </div>
+
+      <section class="cards">
+        <div class="card metric">
+          <div class="mhead"><svg class="ic"><use href="/img/ikon.svg#zap"/></svg>Tegangan<span class="m-cap" id="v_cap"></span></div>
+          <div class="mrow"><div class="val"><span id="v">–</span><small>V</small></div><span class="tag" id="v_raw"></span></div>
+          <div class="meter"><i id="v_bar"></i></div>
+        </div>
+        <div class="card metric">
+          <div class="mhead"><svg class="ic"><use href="/img/ikon.svg#activity"/></svg>Arus<span class="m-cap" id="i_cap"></span></div>
+          <div class="mrow"><div class="val"><span id="i">–</span><small>A</small></div><span class="tag" id="i_raw"></span></div>
+          <div class="meter"><i id="i_bar"></i></div>
+        </div>
+        <div class="card metric">
+          <div class="mhead"><svg class="ic"><use href="/img/ikon.svg#gauge"/></svg>Daya<span class="m-cap" id="p_cap"></span></div>
+          <div class="mrow"><div class="val"><span id="p">–</span><small>W</small></div><span class="tag" id="p_raw"></span></div>
+          <div class="meter"><i id="p_bar"></i></div>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="card-head">
+          <div><h2>Grafik Tegangan (V)</h2><p>10 menit terakhir, diperbarui otomatis tiap 15 detik.</p></div>
+          <div class="head-actions">
+            <button type="button" class="go" data-dl="v" title="Unduh grafik (PNG)" aria-label="Unduh grafik tegangan sebagai PNG"><svg class="ic"><use href="/img/ikon.svg#download"/></svg></button>
+            <a class="go" href="/history.html" aria-label="Buka riwayat"><svg class="ic"><use href="/img/ikon.svg#chev"/></svg></a>
+          </div>
+        </div>
+        <div class="chartbox half">
+          <canvas id="chart-v"></canvas>
+          <div class="chart-empty" id="chart-v-empty" hidden>
+            <img src="/img/menunggu-data.svg" alt="">
+            <b>Menunggu data dari alat</b>
+            <span>Nyalakan ESP32, atau jalankan simulator (<code>npm run sim</code>) untuk mencoba.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="card-head">
+          <div><h2>Grafik Arus (A)</h2><p>10 menit terakhir, diperbarui otomatis tiap 15 detik.</p></div>
+          <div class="head-actions">
+            <button type="button" class="go" data-dl="i" title="Unduh grafik (PNG)" aria-label="Unduh grafik arus sebagai PNG"><svg class="ic"><use href="/img/ikon.svg#download"/></svg></button>
+            <a class="go" href="/history.html" aria-label="Buka riwayat"><svg class="ic"><use href="/img/ikon.svg#chev"/></svg></a>
+          </div>
+        </div>
+        <div class="chartbox half">
+          <canvas id="chart-i"></canvas>
+          <div class="chart-empty" id="chart-i-empty" hidden>
+            <img src="/img/menunggu-data.svg" alt="">
+            <b>Menunggu data dari alat</b>
+            <span>Nyalakan ESP32, atau jalankan simulator (<code>npm run sim</code>) untuk mencoba.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-side">
+      <aside class="hero">
+        <div class="hero-top">
+          <span class="hero-chip"><svg class="ic"><use href="/img/ikon.svg#cpu"/></svg><span id="hero-spec">DC Supply</span></span>
+        </div>
+        <div class="hero-art"><img src="/img/sel-ek.svg" alt="Ilustrasi rectifier DC, sensor PZEM, ESP32, dan bak elektrokoagulasi"></div>
+        <div class="hero-info">
+          <div class="cap">Alat yang dipantau</div>
+          <div class="name" id="hero-device">–</div>
+          <div class="hero-stats">
+            <div><div class="cap">Energi</div><div class="hval"><span id="e">–</span><small>Wh</small></div><div class="cap" id="e_raw"></div></div>
+            <div><div class="cap">Hambatan sel</div><div class="hval"><span id="r">–</span><small>Ω</small></div><div class="cap" id="r_note"></div></div>
+          </div>
+          <div class="hero-foot">
+            <span class="cap">Data tiap 10 detik tersimpan di D1.</span>
+            <a class="btn sm" href="/history.html">Lihat riwayat <svg class="ic"><use href="/img/ikon.svg#arrow"/></svg></a>
+          </div>
+        </div>
+      </aside>
+
+      <section class="card alerts-card">
+        <div class="card-head">
+          <div><h2>Notifikasi</h2><p>Status alat dan nilai di luar ambang batas.</p></div>
+          <a class="go" href="/settings.html" aria-label="Atur ambang notifikasi"><svg class="ic"><use href="/img/ikon.svg#chev"/></svg></a>
+        </div>
+        <ul id="alerts" class="alerts"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

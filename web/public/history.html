@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Riwayat · Monitoring DC Rectifier</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/font/index.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/chart.umd.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="history">
+  <header class="top"><div class="wrap topbar">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span><b>DC Rectifier</b><small>Elektrokoagulasi · Cloudflare</small></span></a>
+    <nav>
+      <a href="/" data-page="dashboard"><svg class="ic"><use href="/img/ikon.svg#grid"/></svg>Dashboard</a>
+      <a href="/history.html" data-page="history"><svg class="ic"><use href="/img/ikon.svg#history"/></svg>Riwayat</a>
+      <a href="/settings.html" data-page="settings"><svg class="ic"><use href="/img/ikon.svg#sliders"/></svg>Pengaturan</a>
+    </nav>
+    <div class="top-right" id="top-right" hidden>
+      <span class="user-badge" id="user-badge"></span>
+      <div class="device-pick" id="device-pick">
+        <button type="button" class="dp-btn" id="device-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="device-menu" title="Pilih alat">
+          <span class="dp-ic"><svg class="ic"><use href="/img/ikon.svg#cpu"/></svg><i class="dp-dot"></i></span><span id="device-name">–</span><svg class="ic dp-chev"><use href="/img/ikon.svg#chev-down"/></svg>
+        </button>
+        <div class="dp-menu" id="device-menu" hidden></div>
+      </div>
+      <button type="button" class="ghost sm top-logout" id="top-logout" title="Keluar akun"><svg class="ic"><use href="/img/ikon.svg#logout"/></svg><span>Keluar</span></button>
+    </div>
+  </div></header>
+
+  <main class="wrap stack" id="auth-host" hidden></main>
+
+  <main class="wrap stack" id="app-main" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Riwayat</h1>
+        <p id="history-sub">Pilih rentang waktu, lihat ringkasan sesi uji, lalu export datanya.</p>
+      </div>
+      <div class="actions">
+        <a id="xlsx" class="btn" href="#"><svg class="ic"><use href="/img/ikon.svg#download"/></svg>Export Excel</a>
+        <a id="csv" class="btn ghost" href="#"><svg class="ic"><use href="/img/ikon.svg#download"/></svg>Export CSV</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="filters">
+        <div class="chips">
+          <span class="fic" aria-hidden="true"><svg class="ic"><use href="/img/ikon.svg#filter"/></svg></span>
+          <button class="chip" data-quick="h1">1 jam</button>
+          <button class="chip" data-quick="h6">6 jam</button>
+          <button class="chip" data-quick="today">Hari ini</button>
+          <button class="chip" data-quick="yesterday">Kemarin</button>
+          <button class="chip" data-quick="d7">7 hari</button>
+        </div>
+        <div class="range">
+          <label>Dari (WIB) <input type="datetime-local" id="from"></label>
+          <label>Sampai (WIB) <input type="datetime-local" id="to"></label>
+          <button id="show"><svg class="ic"><use href="/img/ikon.svg#calendar"/></svg>Tampilkan</button>
+        </div>
+      </div>
+      <p class="hint" id="info"></p>
+      <p class="hint msg err" id="fatal"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Ringkasan sesi</h2><p>Nilai sudah terkalibrasi. Energi dihitung dari penghitung PZEM dan dari integrasi daya.</p></div>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div class="seg" id="seg"></div>
+      <div class="sub-head" style="margin:6px 0 10px">
+        <h3 class="sub-title">Grafik Tegangan (V)</h3>
+        <button type="button" class="ghost sm" data-dl="v" title="Unduh grafik tegangan (PNG)"><svg class="ic"><use href="/img/ikon.svg#download"/></svg>Unduh PNG</button>
+      </div>
+      <div class="chartbox half">
+        <canvas id="chart-v"></canvas>
+        <div class="chart-empty" id="chart-v-empty" hidden>
+          <img src="/img/menunggu-data.svg" alt="">
+          <b>Tidak ada data di rentang ini</b>
+          <span>Coba pilih rentang lain, misalnya "Hari ini" atau "7 hari".</span>
+        </div>
+      </div>
+      <div class="sub-head" style="margin:18px 0 10px">
+        <h3 class="sub-title">Grafik Arus (A)</h3>
+        <button type="button" class="ghost sm" data-dl="i" title="Unduh grafik arus (PNG)"><svg class="ic"><use href="/img/ikon.svg#download"/></svg>Unduh PNG</button>
+      </div>
+      <div class="chartbox half">
+        <canvas id="chart-i"></canvas>
+        <div class="chart-empty" id="chart-i-empty" hidden>
+          <img src="/img/menunggu-data.svg" alt="">
+          <b>Tidak ada data di rentang ini</b>
+          <span>Coba pilih rentang lain, misalnya "Hari ini" atau "7 hari".</span>
+        </div>
+      </div>
+      <p class="hint">Klik "Hambatan (Ω)" di legenda grafik arus untuk menampilkan grafik hambatan sel.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Tabel data</h2><p>Data terbaru di atas.</p></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Waktu (WIB)</th><th>V</th><th>A</th><th>W</th><th>Wh</th><th>Ω</th><th>V mentah</th><th>A mentah</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="rows-note"></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+public/vendor/
+.wrangler/
+migrations/0002_seed_users.sql
+*-debug.log

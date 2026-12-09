@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190" role="img" aria-label="Ilustrasi multimeter untuk kalibrasi">
+  <ellipse cx="110" cy="92" rx="88" ry="74" fill="#fff" opacity=".4"/>
+  <ellipse cx="96" cy="176" rx="62" ry="7" fill="#2C2C2C" opacity=".08"/>
+
+  <!-- multimeter -->
+  <rect x="50" y="22" width="92" height="148" rx="16" fill="#ECA596"/>
+  <rect x="58" y="30" width="76" height="132" rx="11" fill="#2C2C2C"/>
+  <rect x="66" y="40" width="60" height="30" rx="5" fill="#C9E9F1"/>
+  <text x="96" y="61" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#2C2C2C" text-anchor="middle">60.12</text>
+  <circle cx="96" cy="106" r="20" fill="#474747" stroke="#5C5C5C" stroke-width="2"/>
+  <circle cx="96" cy="106" r="8" fill="#2C2C2C"/>
+  <path d="M96 106 L108 94" stroke="#ECA596" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#9AA5AF"><circle cx="72" cy="88" r="1.6"/><circle cx="120" cy="88" r="1.6"/><circle cx="72" cy="124" r="1.6"/><circle cx="120" cy="124" r="1.6"/></g>
+  <circle cx="76" cy="148" r="5" fill="#E58A77"/>
+  <circle cx="96" cy="148" r="5" fill="#151515" stroke="#5C5C5C" stroke-width="1.5"/>
+  <circle cx="116" cy="148" r="5" fill="#151515" stroke="#5C5C5C" stroke-width="1.5"/>
+
+  <!-- probe -->
+  <path d="M76 153 C 76 182, 150 178, 160 140 C 166 116, 170 100, 176 88" fill="none" stroke="#E58A77" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M96 153 C 98 172, 168 176, 182 140 C 188 124, 194 112, 200 104" fill="none" stroke="#2C2C2C" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="170" y="62" width="10" height="28" rx="4" fill="#E58A77" transform="rotate(18 175 76)"/>
+  <path d="M180 58 l4 -14" stroke="#9AA5AF" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="194" y="78" width="10" height="28" rx="4" fill="#2C2C2C" transform="rotate(18 199 92)"/>
+  <path d="M204 74 l4 -14" stroke="#9AA5AF" stroke-width="2.5" stroke-linecap="round"/>
+
+  <g fill="#fff">
+    <path d="M24 46 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2 z"/>
+    <path d="M160 26 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z"/>
+  </g>
+</svg>

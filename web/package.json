@@ -1,0 +1,24 @@
+{
+  "name": "monitoring-rectifier-web",
+  "version": "3.0.0",
+  "description": "Web monitoring DC rectifier elektrokoagulasi: Cloudflare Workers + D1 + Static Assets",
+  "private": true,
+  "scripts": {
+    "vendor": "node scripts/vendor.js",
+    "setup": "node scripts/setup-cf.js",
+    "dev": "npm run vendor && wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply monitoring-rectifier-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply monitoring-rectifier-db --remote",
+    "deploy": "npm run vendor && wrangler deploy",
+    "sim": "node ../tools/simulator.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "chart.js": "4.6.1",
+    "exceljs": "4.4.0",
+    "wrangler": "^4.14.0"
+  }
+}

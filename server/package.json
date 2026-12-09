@@ -1,0 +1,25 @@
+{
+  "name": "monitoring-rectifier-server",
+  "version": "1.0.0",
+  "description": "Server monitoring DC rectifier elektrokoagulasi: MQTT -> SQLite -> web realtime",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "sim": "node ../tools/simulator-mqtt.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "aedes": "^0.51.3",
+    "better-sqlite3": "^13.0.3",
+    "chart.js": "^4.4.7",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "mqtt": "^5.10.3",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pengaturan · Monitoring DC Rectifier</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/font/index.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="settings">
+  <header class="top"><div class="wrap topbar">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span><b>DC Rectifier</b><small>Elektrokoagulasi · Cloudflare</small></span></a>
+    <nav>
+      <a href="/" data-page="dashboard"><svg class="ic"><use href="/img/ikon.svg#grid"/></svg>Dashboard</a>
+      <a href="/history.html" data-page="history"><svg class="ic"><use href="/img/ikon.svg#history"/></svg>Riwayat</a>
+      <a href="/settings.html" data-page="settings"><svg class="ic"><use href="/img/ikon.svg#sliders"/></svg>Pengaturan</a>
+    </nav>
+    <div class="top-right" id="top-right" hidden>
+      <span class="user-badge" id="user-badge"></span>
+      <div class="device-pick" id="device-pick">
+        <button type="button" class="dp-btn" id="device-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="device-menu" title="Pilih alat">
+          <span class="dp-ic"><svg class="ic"><use href="/img/ikon.svg#cpu"/></svg><i class="dp-dot"></i></span><span id="device-name">–</span><svg class="ic dp-chev"><use href="/img/ikon.svg#chev-down"/></svg>
+        </button>
+        <div class="dp-menu" id="device-menu" hidden></div>
+      </div>
+      <button type="button" class="ghost sm top-logout" id="top-logout" title="Keluar akun"><svg class="ic"><use href="/img/ikon.svg#logout"/></svg><span>Keluar</span></button>
+    </div>
+  </div></header>
+
+  <main class="wrap stack" id="auth-host" hidden></main>
+
+  <main class="wrap stack" id="app-main" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Pengaturan</h1>
+        <p id="settings-sub">Kalibrasi pembacaan PZEM dan atur ambang notifikasi untuk alat Anda.</p>
+        <p class="msg err" id="fatal"></p>
+      </div>
+    </div>
+
+    <div id="form" class="stack">
+      <section class="card">
+        <div class="card-head">
+          <div><h2>Kalibrasi</h2><p id="live"></p><p id="who"></p></div>
+        </div>
+        <div class="form">
+          <label>Gain tegangan<input type="number" step="any" id="v_gain"></label>
+          <label>Offset tegangan (V)<input type="number" step="any" id="v_offset"></label>
+          <label>Gain arus<input type="number" step="any" id="i_gain"></label>
+          <label>Offset arus (A)<input type="number" step="any" id="i_offset"></label>
+        </div>
+        <p class="hint">Nilai tampil = nilai mentah PZEM × gain + offset. Data mentah tetap tersimpan, jadi kalibrasi bisa diubah kapan saja.</p>
+
+        <div class="split" style="margin-top:8px">
+          <div>
+            <h3 class="sub-title">Hitung gain dari multimeter</h3>
+            <p class="hint">Saat alat menyala dan arus stabil, ukur dengan multimeter, isi nilainya, lalu klik Hitung.</p>
+            <div class="row">
+              <input type="text" inputmode="decimal" id="ref_v" placeholder="Tegangan multimeter (V)">
+              <button class="ghost" id="calc_v" type="button">Hitung gain V</button>
+              <span id="calc_v_msg" class="msg"></span>
+            </div>
+            <div class="row">
+              <input type="text" inputmode="decimal" id="ref_i" placeholder="Arus multimeter / clamp (A)">
+              <button class="ghost" id="calc_i" type="button">Hitung gain I</button>
+              <span id="calc_i_msg" class="msg"></span>
+            </div>
+          </div>
+          <div class="illus-panel"><img src="/img/kalibrasi.svg" alt="Ilustrasi multimeter dengan probe"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div><h2>Ambang notifikasi</h2><p id="limit-hint">Kalau nilai keluar dari batas, muncul banner di dashboard dan tercatat di daftar notifikasi.</p></div>
+          <button class="ghost sm" id="fill-rated" type="button">Isi batas aman standar</button>
+        </div>
+        <div class="form">
+          <label>Tegangan minimum (V)<input type="number" step="any" id="v_min" placeholder="kosong = tidak dipakai"></label>
+          <label>Tegangan maksimum (V)<input type="number" step="any" id="v_max" placeholder="kosong = tidak dipakai"></label>
+          <label>Arus minimum (A)<input type="number" step="any" id="i_min" placeholder="kosong = tidak dipakai"></label>
+          <label>Arus maksimum (A)<input type="number" step="any" id="i_max" placeholder="kosong = tidak dipakai"></label>
+        </div>
+        <div class="row">
+          <button id="save"><svg class="ic"><use href="/img/ikon.svg#save"/></svg>Simpan kalibrasi dan ambang</button>
+          <span id="save-msg" class="msg"></span>
+        </div>
+      </section>
+
+      <section class="card" id="admin-panel" hidden>
+        <div class="card-head">
+          <div><h2>Manajemen User (Admin)</h2><p>Kelola akun untuk masing-masing user DC Supply dan akun admin.</p></div>
+        </div>
+        <div class="form" style="margin-bottom:12px">
+          <label>Username login<input type="text" id="nu_user" placeholder="contoh: moeez"></label>
+          <label>Nama tampilan<input type="text" id="nu_name" placeholder="contoh: Moeez"></label>
+          <label>Password awal<input type="password" id="nu_pass" placeholder="minimal 6 karakter"></label>
+          <label>Peran & Alat DC Supply
+            <select id="nu_role_dev">
+              <option value="user:rectifier01">User · DC Supply 1 (Moeez · 30V/6A)</option>
+              <option value="user:rectifier02">User · DC Supply 2 (Rachmad · 30V/30A)</option>
+              <option value="user:rectifier03">User · DC Supply 3 (Zain Adita · 60V/30A)</option>
+              <option value="admin:">Admin (semua alat + kelola user)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row" style="margin-top:0; margin-bottom:14px">
+          <button type="button" id="nu_add">Tambah user</button>
+          <span id="nu_msg" class="msg"></span>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th>Unit DC Supply</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="users-rows"></tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title" style="margin-top:22px">Token ESP32 per Alat</h3>
+        <p class="hint">Jika token ESP32 perlu diganti/dirotasi, klik tombol di bawah lalu salin token baru ke <code>firmware/rectifier_daq/config.h</code>.</p>
+        <div class="token-grid" id="token-grid"></div>
+        <div class="token-box" id="token-result" hidden></div>
+      </section>
+
+      <section class="card danger-card">
+        <div class="card-head"><div><h2>Data</h2><p>Export dulu data yang masih diperlukan dari halaman Riwayat sebelum menghapus.</p></div></div>
+        <div class="row" style="margin-top:0"><button class="danger" id="clear" type="button"><svg class="ic"><use href="/img/ikon.svg#trash"/></svg><span>Hapus semua data alat ini</span></button><span id="clear-msg" class="msg"></span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

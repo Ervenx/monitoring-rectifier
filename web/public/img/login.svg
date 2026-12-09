@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Ilustrasi gembok pengaturan admin">
+  <circle cx="120" cy="96" r="78" fill="#fff" opacity=".4"/>
+  <ellipse cx="120" cy="184" rx="70" ry="8" fill="#2C2C2C" opacity=".08"/>
+
+  <!-- panel pengaturan di belakang -->
+  <rect x="26" y="40" width="74" height="96" rx="12" fill="#fff"/>
+  <g stroke-linecap="round">
+    <path d="M38 62 h50" stroke="#E6EAED" stroke-width="5"/><circle cx="72" cy="62" r="6" fill="#ECA596"/>
+    <path d="M38 86 h50" stroke="#E6EAED" stroke-width="5"/><circle cx="50" cy="86" r="6" fill="#2C2C2C"/>
+    <path d="M38 110 h50" stroke="#E6EAED" stroke-width="5"/><circle cx="64" cy="110" r="6" fill="#9FD3E1"/>
+  </g>
+
+  <!-- perisai -->
+  <path d="M138 34 L192 52 V98 C192 132 168 156 138 168 C108 156 84 132 84 98 V52 Z" fill="#2C2C2C"/>
+  <path d="M138 46 L182 60 V98 C182 126 163 146 138 156 C113 146 94 126 94 98 V60 Z" fill="#C9E9F1"/>
+
+  <!-- gembok -->
+  <path d="M124 100 V88 a14 14 0 0 1 28 0 V100" fill="none" stroke="#2C2C2C" stroke-width="6" stroke-linecap="round"/>
+  <rect x="114" y="98" width="48" height="38" rx="8" fill="#ECA596"/>
+  <circle cx="138" cy="114" r="5" fill="#2C2C2C"/>
+  <rect x="135.5" y="116" width="5" height="10" rx="2.5" fill="#2C2C2C"/>
+
+  <g fill="#fff">
+    <path d="M206 30 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2 z"/>
+    <path d="M30 156 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z"/>
+  </g>
+</svg>

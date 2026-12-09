@@ -1,0 +1,22 @@
+# ---- Rahasia: jangan pernah di-commit ----
+# Berisi password WiFi dan token alat; template-nya ada di config.example.h
+firmware/rectifier_daq/config.h
+# Token simulator; template-nya ada di simulator.env.example
+tools/simulator.env
+.env
+.dev.vars
+# Hash password user (dibuat oleh `npm run setup`)
+web/migrations/0002_seed_users.sql
+
+# ---- Dependensi, build, dan data lokal ----
+node_modules/
+.wrangler/
+web/public/vendor/
+server/data/
+*.log
+
+# ---- Sistem operasi & editor ----
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

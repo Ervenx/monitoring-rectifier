@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" role="img" aria-label="Ilustrasi kabel belum tersambung">
+  <ellipse cx="110" cy="78" rx="86" ry="58" fill="#C9E9F1" opacity=".55"/>
+  <circle cx="176" cy="34" r="14" fill="#ECA596" opacity=".45"/>
+  <ellipse cx="110" cy="136" rx="76" ry="7" fill="#2C2C2C" opacity=".07"/>
+
+  <!-- kabel dan steker -->
+  <path d="M10 112 C 34 112, 40 84, 64 84" fill="none" stroke="#2C2C2C" stroke-width="5" stroke-linecap="round"/>
+  <rect x="62" y="70" width="30" height="28" rx="6" fill="#2C2C2C"/>
+  <rect x="92" y="75" width="12" height="4" rx="2" fill="#9AA5AF"/>
+  <rect x="92" y="89" width="12" height="4" rx="2" fill="#9AA5AF"/>
+
+  <!-- celah putus -->
+  <g stroke="#E58A77" stroke-width="2.5" stroke-linecap="round">
+    <path d="M114 70 l6 -8"/><path d="M118 84 h9"/><path d="M114 98 l6 8"/>
+  </g>
+
+  <!-- soket -->
+  <rect x="134" y="62" width="44" height="44" rx="10" fill="#fff" stroke="#DCE1E5" stroke-width="2"/>
+  <rect x="146" y="76" width="4" height="12" rx="2" fill="#2C2C2C"/>
+  <rect x="162" y="76" width="4" height="12" rx="2" fill="#2C2C2C"/>
+  <circle cx="156" cy="96" r="2.5" fill="#ECA596"/>
+  <path d="M178 84 C 196 84, 196 112, 212 112" fill="none" stroke="#2C2C2C" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- jam menunggu -->
+  <circle cx="176" cy="34" r="9" fill="#fff" stroke="#2C2C2C" stroke-width="2"/>
+  <path d="M176 29 v5 l3.5 2" fill="none" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#fff"><circle cx="40" cy="40" r="3"/><circle cx="56" cy="28" r="2"/></g>
+</svg>
